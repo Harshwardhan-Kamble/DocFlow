@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DocFlow | Intelligent Document RAG</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>DocFlow</h1>
+            <p>Your intelligent document companion</p>
+        </header>
+
+        <main>
+            <section id="upload-section">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                    <h2 style="margin-bottom: 0;"><span>📄</span> Ingest Document</h2>
+                    <button id="reset-btn" class="reset-btn">Reset Database</button>
+                </div>
+                <div class="upload-box" onclick="document.getElementById('file-input').click()">
+                    <input type="file" id="file-input" accept=".pdf">
+                    <p>Click to choose a PDF or drag and drop here</p>
+                    <div id="file-name" class="success" style="margin-top: 0.5rem; font-weight: 500;"></div>
+                    <div id="upload-status"></div>
+                </div>
+            </section>
+
+            <section id="query-section">
+                <h2><span>🔍</span> Ask a Question</h2>
+                <div class="chat-input-group">
+                    <input type="text" id="query-input" placeholder="What would you like to know?">
+                    <button id="query-btn">Ask AI</button>
+                </div>
+            </section>
+
+            <section id="results-section" hidden>
+                <h2><span>🤖</span> Answer</h2>
+                <div class="response-container">
+                    <div id="loading" class="loading-spinner" hidden></div>
+                    <div id="answer-content">
+                        <div class="answer-text" id="answer-text"></div>
+                        <div class="sources" id="sources-container" hidden>
+                            <strong>Sources:</strong> <span id="sources-list"></span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="/static/script.js"></script>
+</body>
+
+</html>

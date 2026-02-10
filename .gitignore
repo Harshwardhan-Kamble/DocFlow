@@ -1,0 +1,19 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Sensitive info
+.env
+
+# Local data and logs
+uploads/
+qdrant_storage/
+*.log
+local_qdrant_db/
